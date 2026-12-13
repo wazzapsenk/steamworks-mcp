@@ -73,6 +73,16 @@ jobs:
         with:
           node-version: "22"
 
+      # The extension installs this version from PyPI; PyPI's index can lag a minute or more behind the upload.
+      - name: Wait until PyPI serves this version
+        run: |
+          for i in $(seq 30); do
+            curl -sf "https://pypi.org/simple/steamworks-mcp/" | grep -q "steamworks_mcp-${GITHUB_REF_NAME#v}-" && exit 0
+            sleep 10
+          done
+          echo "PyPI does not list ${GITHUB_REF_NAME#v} after 5 minutes." >&2
+          exit 1
+
       - name: Pack
         run: |
           npx -y @anthropic-ai/mcpb@2.1.2 validate mcpb/manifest.json
