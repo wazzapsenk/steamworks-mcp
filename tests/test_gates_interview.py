@@ -214,9 +214,11 @@ def test_release_date_checks() -> None:
 
 
 def test_next_fest_timing() -> None:
-    v = example_values(**{"release.events": ["next_fest_2027_02"], "release.planned_date": "2027-02-24"})
+    v = example_values(**{"release.events": ["next_fest_2027_06"], "release.planned_date": "2027-06-16"})
     out = CHECKS["next_fest_timing"](ctx(v))
     assert out.status == "fail" and "must not release before" in out.message
+    cancelled = CHECKS["next_fest_timing"](ctx(example_values(**{"release.events": ["next_fest_2027_02"]})))
+    assert cancelled.status == "fail" and "cancelled" in cancelled.message
     stale = CHECKS["next_fest_timing"](
         ctx(example_values(**{"release.events": ["next_fest_2027_06"]}), today=dt.date(2027, 3, 1))
     )

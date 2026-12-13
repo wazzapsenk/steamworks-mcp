@@ -851,24 +851,24 @@ rules:
     rule: Breaking the capsule rules can limit store visibility and makes the game ineligible for sale and event featuring.
     source_doc: https://partner.steamgames.com/doc/store/assets/rules
     quote: may have limits to visibility within the Steam store and will be ineligible for featuring in official Steam sales and events.
-  - id: override_max_one_month
+  - id: override_max_14_days
     area: assets
     applies_to:
       - artwork_override
     check: manual
     severity: error
-    rule: Capsule text about updates or events is allowed only in an Artwork Override lasting at most one month.
+    rule: Capsule text about updates or events is allowed only in an Artwork Override lasting at most 14 days.
     source_doc: https://partner.steamgames.com/doc/store/assets/rules
-    quote: When including text on a graphical asset, this MUST be uploaded as an Artwork Override with a length limit of one month.
+    quote: When including text on a graphical asset, this MUST be uploaded as an Artwork Override with a length limit of 14 days.
   - id: override_new_content_only
     area: assets
     applies_to:
       - artwork_override
     check: manual
     severity: error
-    rule: 'Override text may only describe new content: a major update, seasonal event, battle pass, DLC or similar.'
+    rule: 'Override text may only describe new content that is available now: a current major update, seasonal event, battle pass, DLC or similar. No "Wishlist now!", "Pre-purchase now!" or release dates.'
     source_doc: https://partner.steamgames.com/doc/store/assets/rules
-    quote: The only acceptable additional text on a game capsule is words describing a major update to the game content, a new seasonal event
+    quote: content that is currently available to a user (new seasonal event, battle pass, DLC)
   - id: override_no_copying_other_products
     area: assets
     applies_to:
@@ -1098,18 +1098,18 @@ rules:
       - steam_autocloud
     check: info
     severity: error
-    rule: "With Root Overrides, the original root's OS must be [All OSes]. An override has five parts: Original Root, OS, New Root, Add/Replace Path, Replace Path."
+    rule: "With Root Overrides, the original root's OS must be [Cross-Platform]. An override has five parts: Original Root, OS, New Root, Add/Replace Path, Replace Path."
     source_doc: https://partner.steamgames.com/doc/features/cloud
-    quote: If you use Root Overrides, you must specify [All OSes] in the Root OS drop-down above.
+    quote: If you use Root Overrides, you must specify [Cross-Platform] in the Root OS drop-down above.
   - id: autocloud_cross_platform_default
     area: cloud
     applies_to:
       - steam_autocloud
     check: info
     severity: warning
-    rule: By default, Auto-Cloud files sync only to the root's OS. For cross-platform saves, use one root plus Root Overrides.
+    rule: New Auto-Cloud roots default to [Cross-Platform]; keep that even for a single-platform game. A root locked to one OS will not sync to other platforms later. For cross-platform saves, use one root plus Root Overrides.
     source_doc: https://partner.steamgames.com/doc/features/cloud
-    quote: the default for new files is to sync to only the OS setting on the associated Auto Cloud Root path.
+    quote: When creating new Root paths, the default OS Restriction setting is [Cross-Platform] .
   - id: cloud_shared_app_id
     area: cloud
     applies_to:
@@ -1134,9 +1134,9 @@ rules:
       - achievement_icons
     check: info
     severity: error
-    rule: Each achievement has an Achieved icon and an Unachieved icon.
-    source_doc: https://partner.steamgames.com/doc/features/achievements
-    quote: Unachieved Icon - The icon to display when it is not yet achieved.
+    rule: Each achievement has an Achieved icon and an Unachieved icon. Square, 256x256 PNG recommended (64x64 minimum, JPG accepted). Steamworks can generate the grayscale Unachieved icon from the Achieved one.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
+    quote: You don't need to create an unachieved icon yourself
   - id: achievement_all_ages
     area: achievements
     applies_to:
@@ -1175,8 +1175,8 @@ rules:
     check: info
     severity: warning
     rule: No Valve page documents an allowed character set for API names. Valve's examples use UPPER_SNAKE_CASE (e.g. ACH_WIN_ONE_GAME). Restricting to [A-Za-z0-9_] is a safe convention, not a documented rule.
-    source_doc: https://partner.steamgames.com/doc/features/achievements
-    quote: API Name - The string used to access this achievement using the API.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
+    quote: API Name A unique name your game passes to the Steamworks API, such as ACH_WIN_ONE_GAME
     unverified: true
   - id: achievement_api_name_published
     area: achievements
@@ -1193,9 +1193,9 @@ rules:
       - achievements
     check: info
     severity: warning
-    rule: Hidden achievements do not appear on a user's Community page until unlocked. GetAchievementDisplayAttribute("hidden") returns "0" or "1".
-    source_doc: https://partner.steamgames.com/doc/features/achievements
-    quote: If true, a "hidden" achievement does not show up on a user's Community page (at all) until they have achieved it.
+    rule: Hidden achievements are now called Spoiler achievements; their name and description stay hidden until unlocked or revealed. GetAchievementDisplayAttribute("hidden") returns "0" or "1". An achievement that can no longer be earned can be Archived instead of deleted.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
+    quote: Achievements previously marked as Hidden are now called Spoiler achievements.
   - id: achievement_display_name_localizable
     area: achievements
     applies_to:
@@ -1203,8 +1203,8 @@ rules:
     check: info
     severity: warning
     rule: Display name and description can be localized and show in the user's language in pop-ups and the Community.
-    source_doc: https://partner.steamgames.com/doc/features/achievements
-    quote: Display Name - The name this achievement will have in client notification pop-ups, and in the Community. May be localized.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
+    quote: Display Name The name of the achievement shown to players. Localizable.
   - id: achievement_localization_admin
     area: achievements
     applies_to:
@@ -1229,6 +1229,6 @@ rules:
       - achievements
     check: info
     severity: warning
-    rule: With a Progress Stat set, the achievement unlocks automatically when the stat reaches the unlock value.
-    source_doc: https://partner.steamgames.com/doc/features/achievements
-    quote: The achievement will also automatically unlock when the stat reaches the unlock value.
+    rule: A Progress Stat shows progress toward the achievement; its Stat Range maps to 0% and 100%.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
+    quote: Optionally, a stat used to display progress toward this achievement

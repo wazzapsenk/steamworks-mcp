@@ -71,10 +71,10 @@ rules:
       kind: info
     execution_mode: MANUAL
     where: Email requests from Valve / Company details
-    rule: 10-15 business days per Onboarding page; 2-7 business days per FAQ page. Recently issued US TINs can take up to 30 days.
-    source_doc: https://partner.steamgames.com/doc/gettingstarted/onboarding
-    quote: This process may take 10 to 15 business days, and you may be asked to provide additional documentation.
-    notes: Onboarding says 10-15 business days; FAQ says 2-7 business days. Plan for the longer value.
+    rule: 2-7 business days per the FAQ page; recently issued US TINs can take up to 30 days. In late 2026 Valve warned that Steam Direct onboarding was taking longer than normal.
+    source_doc: https://partner.steamgames.com/doc/gettingstarted/faq
+    quote: This process may take 2-7 business days, and you may be asked to provide additional documentation.
+    notes: 'The Onboarding page no longer gives a duration. Steamworks blog, 2026-11-30: "new partner signups via Steam Direct are waiting longer than normal to complete the onboarding process." Plan for extra time.'
   - id: identity_verification
     title: Identity verification
     description: Complete identity verification as part of onboarding paperwork.

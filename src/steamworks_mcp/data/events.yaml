@@ -1,133 +1,23 @@
-# Steam event calendar and the discount / planning rules tied to it, from Valve's pages (retrieved 2026-10-03).
+# Steam event calendar and the discount / planning rules tied to it, from Valve's pages (retrieved 2026-12-13).
 # Dates are never hard-coded in code. Refresh this file when it is older than stale_after_days (checks warn).
 # Quotes from fest date tables join cells with ' | ' and lines with ' / '. Schema: src/steamworks_mcp/validate/rules_data.py
-last_verified: '2026-10-03'
+last_verified: '2026-12-13'
 stale_after_days: 60
 events:
-  - id: next_fest_2026_10
-    name: 'Steam Next Fest: October 2026'
-    kind: next_fest
-    starts: '2026-10-19T10:00:00-07:00'
-    ends: '2026-10-26T10:00:00-07:00'
-    registration_deadline: '2026-08-31T23:59:00-07:00'
-    registration_url: https://partner.steamgames.com/optin/sale/nextfest_october_2026
-    requirements:
-      - type: milestone
-        rule: Live virtual Q&A session on Zoom (10-11am PDT)
-        date: 2026-08-18
-        quote: 'August 18, 10am – 11am PDT on Zoom: Live virtual Q&A session'
-      - type: deadline
-        rule: Registration deadline (11:59pm PDT); also the recommended date for up-to-date marketing assets
-        date: '2026-08-31T23:59:00-07:00'
-        quote: August 31 - Registration Deadline (11:59pm PDT)
-      - type: milestone
-        rule: Steam pulls trailers for the official Next Fest trailer
-        date: 2026-09-08
-        quote: September 8 - Steam pulls trailers for the official Next Fest trailer.
-      - type: deadline
-        rule: Submit demo build and store page for review by this date to have the demo live at the start of Press Preview
-        date: 2026-09-14
-        quote: September 14 - If you'd like your demo to be live at the start
-      - type: deadline
-        rule: All required items submitted for review
-        date: 2026-09-28
-        quote: September 28 - All required items must be submitted for review by this date
-      - type: deadline
-        rule: Last day to opt OUT of trailer permissions
-        date: 2026-10-01
-        quote: October 1 - This is the deadline to opt OUT of trailer permissions
-      - type: milestone
-        rule: Press Preview starts (10am PDT)
-        date: '2026-10-08T10:00:00-07:00'
-        quote: October 8 - Press preview starts at 10am PDT.
-      - type: deadline
-        rule: Set demo live (or opt out) before the fest starts at 10am PDT
-        date: '2026-10-19T10:00:00-07:00'
-        quote: 'October 19 - Steam Next Fest: October 2026 begins at 10am PDT'
-      - type: eligibility
-        rule: Game must not release until after the fest ends on 2026-10-26
-        date: 2026-10-26
-        quote: released any time after the conclusion of the fest on October 26, 2026
-      - type: eligibility
-        rule: Publicly playable demo by the time the festival begins
-        quote: Includes a publicly playable demo by the time the festival begins
-      - type: eligibility
-        rule: Store page published and public
-        quote: The store page must be published and public
-      - type: eligibility
-        rule: Not a prologue/chapter 1/demo version of existing content
-        quote: Is not a prologue, chapter 1, or otherwise 'demo' version of existing content
-      - type: eligibility
-        rule: One Next Fest per title
-        quote: Titles are only allowed to participate in one Next Fest.
-      - type: milestone
-        rule: Fest ends; Wrap-Up page (most played demos) launches
-        date: 2026-10-26
-        quote: 'October 26 - Steam Next Fest: October 2026 concludes.'
-    source: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/2026october
-    last_verified: 2026-10-03
-    quote: runs October 19 at 10:00 AM PDT (UTC-7) to October 26
-    notes: As of 2026-10-03 registration is closed and the review-submission deadlines have passed.
   - id: next_fest_2027_02
     name: 'Steam Next Fest: February 2027'
     kind: next_fest
+    cancelled: true
     starts: '2027-02-22T10:00:00-08:00'
     ends: '2027-03-01T10:00:00-08:00'
-    registration_deadline: '2027-01-10T23:59:00-08:00'
-    registration_url: https://partner.steamgames.com/optin/sale/nextfest_feb_2027
     requirements:
-      - type: milestone
-        rule: Live virtual Q&A session on Zoom (10-11am PST)
-        date: 2026-12-08
-        quote: December 8, 10 - 11am PST - Live virtual Q&A session on Zoom.
-      - type: deadline
-        rule: Registration deadline (11:59pm PST); also the recommended date for up-to-date marketing assets
-        date: '2027-01-10T23:59:00-08:00'
-        quote: January 10, 11:59pm PST - Registration Deadline
-      - type: milestone
-        rule: Steam pulls trailers for the official Next Fest trailer
-        date: 2027-01-18
-        quote: January 18 - Steam pulls trailers for the official Next Fest trailer.
-      - type: deadline
-        rule: Submit demo build and store page for review by this date to have the demo live at the start of Press Preview
-        date: 2027-01-25
-        quote: January 25 - If you'd like your demo to be live at the start
-      - type: deadline
-        rule: All required items submitted for review
-        date: 2027-02-08
-        quote: February 8 - All required items must be submitted for review by this date
-      - type: deadline
-        rule: Last day to opt OUT of trailer permissions
-        date: 2027-02-11
-        quote: February 11 - This is the deadline to opt OUT of trailer permissions
-      - type: milestone
-        rule: Press Preview starts (10am PST)
-        date: '2027-02-11T10:00:00-08:00'
-        quote: February 11 - Press preview starts at 10am PST.
-      - type: deadline
-        rule: Set demo live (or opt out) before the fest starts at 10am PST
-        date: '2027-02-22T10:00:00-08:00'
-        quote: 'February 22 - Steam Next Fest: February 2027 begins at 10am PST'
       - type: eligibility
-        rule: Game must not release until after the fest ends on 2027-03-01
-        date: 2027-03-01
-        quote: Released any time after the conclusion of the fest on March 1, 2027
-      - type: eligibility
-        rule: Publicly playable demo by the time the festival begins
-        quote: Includes a publicly playable demo by the time the festival begins
-      - type: eligibility
-        rule: Store page published and public
-        quote: Store page must be published and public
-      - type: eligibility
-        rule: One Next Fest per game
-        quote: A game may only appear once in Steam Next Fest.
-      - type: milestone
-        rule: Fest ends; Wrap-Up page launches
-        date: 2027-03-01
-        quote: 'March 1 - Steam Next Fest: February 2027 concludes.'
+        rule: Registered games were deregistered automatically and stay eligible for a later edition, but only while unreleased
+        quote: 'No, only unreleased games are eligible to participate in Steam Next Fest.'
     source: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027
-    last_verified: 2026-10-03
-    quote: runs February 22 at 10:00 AM PST (UTC-8) to March 1
+    last_verified: 2026-12-13
+    quote: has been cancelled.
+    notes: 'Cancelled (Steamworks blog, 2026-11-30, "An update on February 2027 Next Fest"): "We''re not planning on running a fest later to replace the February edition." The 2026-12-08 Q&A was postponed. The next edition is June 2027.'
   - id: next_fest_2027_06
     name: 'Steam Next Fest: June 2027'
     kind: next_fest
@@ -185,28 +75,22 @@ events:
         date: 2027-06-21
         quote: 'June 21 - Steam Next Fest: June 2027 concludes.'
     source: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: runs June 14 at 10:00 AM PDT (UTC-7) to June 21
   - id: next_fest_2027_10
     name: 'Steam Next Fest: October 2027'
     kind: next_fest
     source: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: The next edition planned is in October 2027.
     notes: Only the month is announced. Dates, deadlines and the doc page are not yet published, so treat it as a placeholder.
-  - id: autumn_sale_2026
-    name: Steam Autumn Sale 2026
+  - id: autumn_sale_2027
+    name: Steam Autumn Sale 2027
     kind: sale
-    starts: 2026-10-01
-    ends: 2026-10-08
-    requirements:
-      - type: eligibility
-        rule: Game released at least 30 days before the event start date
-        quote: Any game released at least 30 days before the event start date
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
-    quote: Autumn Sale 2026 | 1 October, 2026 - 8 October, 2026
-    notes: In progress as of 2026-10-03.
+    last_verified: 2026-12-13
+    quote: Autumn Sale 2027 | TBD
+    notes: Listed without dates.
   - id: winter_sale_2026
     name: Steam Winter Sale 2026
     kind: sale
@@ -217,7 +101,7 @@ events:
         rule: Game released at least 30 days before the event start date
         quote: Any game released at least 30 days before the event start date
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Winter Sale 2026 | 17 December, 2026 - 4 January, 2027
   - id: spring_sale_2027
     name: Steam Spring Sale 2027
@@ -229,7 +113,7 @@ events:
         rule: Game released at least 30 days before the event start date
         quote: Any game released at least 30 days before the event start date
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Spring Sale 2027 | 18 March, 2027 - 25 March, 2027
   - id: summer_sale_2027
     name: Steam Summer Sale 2027
@@ -241,50 +125,8 @@ events:
         rule: Game released at least 30 days before the event start date
         quote: Any game released at least 30 days before the event start date
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Summer Sale 2027 | 24 June, 2027 - 8 July, 2027
-  - id: cooking_fest_2026
-    name: Cooking Fest
-    kind: fest
-    starts: '2026-10-12T10:00:00-07:00'
-    ends: '2026-10-19T10:00:00-07:00'
-    registration_deadline: '2026-10-12T10:00:00-07:00'
-    registration_url: https://partner.steamgames.com/optin/sale/cooking_2026
-    requirements:
-      - type: milestone
-        rule: Event announcement trailer launches; participation may be shared publicly
-        date: 2026-10-08
-        quote: 8 October - The trailer announcing the event launches on this day.
-      - type: deadline
-        rule: Event start is the deadline to enter a discount and to opt out
-        date: '2026-10-12T10:00:00-07:00'
-        quote: This is the deadline for entering a discount, and opting out
-      - type: eligibility
-        rule: Games primarily about cooking; Coming Soon titles and demos have their own sections
-        quote: unreleased titles in Coming Soon mode, games with demos, and more
-    source: https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales/cooking_2026
-    last_verified: 2026-10-03
-    quote: This event runs 12 October @ 10:00am PDT to 19 October @ 10:00am PDT
-  - id: steam_scream_v_2026
-    name: Steam Scream V
-    kind: fest
-    starts: 2026-10-26
-    ends: 2026-11-02
-    registration_url: https://partner.steamgames.com/optin/sale/horror_2026
-    source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
-    quote: Oct 26 / Nov 2 | Steam Scream V
-    notes: 'Doc page returned an error on 2026-10-03. Eligibility: horror games and explicitly Halloween-centric games.'
-  - id: auto_battler_rpg_fest_2026
-    name: Auto-Battler RPG Fest
-    kind: fest
-    starts: 2026-11-16
-    ends: 2026-11-23
-    registration_url: https://partner.steamgames.com/optin/sale/auto_battler_2026
-    source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
-    quote: Nov 16 / Nov 23 | Auto-Battler RPG Fest
-    notes: Doc page returned an error on 2026-10-03.
   - id: desktop_companion_fest_2027
     name: Desktop Companion Fest
     kind: fest
@@ -292,7 +134,7 @@ events:
     ends: 2027-01-18
     registration_url: https://partner.steamgames.com/optin/sale/desktop_companion_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Jan 14 / Jan 18 | Desktop Companion Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: shop_keeper_fest_2027
@@ -302,7 +144,7 @@ events:
     ends: 2027-02-01
     registration_url: https://partner.steamgames.com/optin/sale/shop_keep_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Jan 25 / Feb 1 | Shop Keeper Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: sheep_fest_2027
@@ -312,7 +154,7 @@ events:
     ends: 2027-02-08
     registration_url: https://partner.steamgames.com/optin/sale/sheep_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Feb 4 / Feb 8 | Sheep Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: couch_coop_fest_2027
@@ -322,7 +164,7 @@ events:
     ends: 2027-02-15
     registration_url: https://partner.steamgames.com/optin/sale/couch_coop_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Feb 8 / Feb 15 | Couch Co-Op Fest
     notes: Doc page returned an error on 2026-10-03. Games must support local co-op.
   - id: rhythm_fest_2027
@@ -332,7 +174,7 @@ events:
     ends: 2027-03-15
     registration_url: https://partner.steamgames.com/optin/sale/rhythm_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Mar 8 / Mar 15 | Rhythm Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: dinos_vs_robots_fest_2027
@@ -342,7 +184,7 @@ events:
     ends: 2027-04-05
     registration_url: https://partner.steamgames.com/optin/sale/dinos_robots_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Mar 29 / Apr 5 | Dinos vs. Robots Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: racing_fest_2027
@@ -352,7 +194,7 @@ events:
     ends: 2027-04-19
     registration_url: https://partner.steamgames.com/optin/sale/racing_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Apr 12 / Apr 19 | Racing Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: witch_fest_2027
@@ -362,7 +204,7 @@ events:
     ends: 2027-04-26
     registration_url: https://partner.steamgames.com/optin/sale/witch_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Apr 22 / Apr 26 | Witch Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: fighting_fest_2027
@@ -372,7 +214,7 @@ events:
     ends: 2027-05-03
     registration_url: https://partner.steamgames.com/optin/sale/fighting_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: Apr 26 / May 3 | Fighting Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: rts_fest_2027
@@ -382,7 +224,7 @@ events:
     ends: 2027-05-17
     registration_url: https://partner.steamgames.com/optin/sale/rts_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: May 10 / May 17 | Real-Time Strategy Fest
     notes: Doc page returned an error on 2026-10-03.
   - id: mountaineering_fest_2027
@@ -392,7 +234,7 @@ events:
     ends: 2027-06-03
     registration_url: https://partner.steamgames.com/optin/sale/mountaineering_2027
     source: https://partner.steamgames.com/doc/marketing/upcoming_events
-    last_verified: 2026-10-03
+    last_verified: 2026-12-13
     quote: May 31 / Jun 3 | Mountaineering Fest
     notes: Doc page returned an error on 2026-10-03.
 discount_rules:
@@ -445,6 +287,10 @@ discount_rules:
       creates_cooldown: false
     source: https://partner.steamgames.com/doc/marketing/discounts
     quote: Seasonal sales are only exempt from 30-Day Discount Cooldowns.
+  - id: black_friday_not_cooldown_exempt
+    rule: Steam runs no official Black Friday fest; Black Friday discounts follow the usual discount cooldown, unlike the seasonal sales.
+    source: https://partner.steamgames.com/doc/marketing/upcoming_events
+    quote: just be aware that the usual discount cooldown applies and is not exempt as are our seasonal sales.
   - id: seasonal_sale_blocked_by_release_or_price_cooldown
     rule: A product still in its 30-day release cooldown or 30-day price-increase cooldown cannot join a seasonal sale
     value:
@@ -539,12 +385,13 @@ planning_rules:
     source: https://partner.steamgames.com/doc/store/coming_soon
     quote: at least 7 business days before you want your page live
   - id: build_review_lead_time
-    rule: Plan for at least 7 business days of build review before release. Review typically takes 3-5 business days and can take longer for Adult Only content.
+    rule: Review typically takes 3-5 business days, but in late 2026 Valve was taking up to 12 business days. Submit the build well ahead of the release date.
     value:
-      plan_business_days: 7
+      plan_business_days: 12
       typical_review_business_days: 3-5
-    source: https://partner.steamgames.com/doc/store/review_process
-    quote: we ask that you plan for at least 7 business days
+    source: https://store.steampowered.com/news/group/4145017/view/696528162820984745
+    quote: However, we're running a little behind right now and taking up to 12 business days.
+    notes: Steamworks blog, 2026-11-03, "Updates to the Pre-Release Review Process".
   - id: steam_direct_waiting_period
     rule: A developer's first few titles must wait 21 days between paying the Steam Direct app fee and releasing
     value:
@@ -553,7 +400,7 @@ planning_rules:
     source: https://partner.steamgames.com/doc/gettingstarted/onboarding
     quote: A 21-day waiting period between when you paid the app fee
   - id: next_fest_cadence
-    rule: Next Fest runs three times a year, in February, June and October
+    rule: Next Fest normally runs three times a year, in February, June and October. The February 2027 edition was cancelled, so the 2027 editions are June and October.
     value:
       months:
         - 2
@@ -561,6 +408,7 @@ planning_rules:
         - 10
     source: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest
     quote: occurs three times a year, in February, June, and October.
+    conflict: 'https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027: "has been cancelled."'
   - id: next_fest_one_per_game
     rule: A title may take part in only one Next Fest ever. Withdrawing before the fest keeps a future edition open.
     value:

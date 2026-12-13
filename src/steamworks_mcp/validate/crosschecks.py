@@ -256,6 +256,9 @@ def next_fest_timing(ctx: CheckContext) -> CheckResult:
         if ev is None:
             problems.append(f'unknown event "{eid}"')
             continue
+        if ev.cancelled:
+            problems.append(f"{ev.name} was cancelled by Valve; pick another event")
+            continue
         if ev.kind != "next_fest":
             continue
         start, end = _date(ev.starts and str(ev.starts)[:10]), _date(ev.ends and str(ev.ends)[:10])
@@ -289,7 +292,9 @@ def autocloud_override_root_all_os(ctx: CheckContext) -> CheckResult:
     )
     if bad:
         return CheckResult(
-            "fail", f"Roots with overrides must be set for all OSes: {', '.join(bad)}.", ["apps.main.cloud.auto_cloud"]
+            "fail",
+            f"Roots with overrides must be set to Cross-Platform: {', '.join(bad)}.",
+            ["apps.main.cloud.auto_cloud"],
         )
     return CheckResult("pass")
 

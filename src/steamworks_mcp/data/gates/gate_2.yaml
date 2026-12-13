@@ -289,7 +289,7 @@ rules:
     execution_mode: MANUAL
     where: n/a (Valve build review)
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: your product must successfully launch in all supported operating systems listed on the store page.
+    quote: We test each platform your store page shows, so each one needs its own launch option pointing to the right executable for that platform.
   - id: listed_features_implemented
     title: Listed features implemented
     description: Every Steam feature ticked on the store page (Basic Info) must be implemented in the build; untick planned ones.
@@ -300,7 +300,7 @@ rules:
     execution_mode: MANUAL
     where: Edit Store Page > Basic Info (features) vs build
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: All supported features listed on the store page will need to be implemented in the current build.
+    quote: Reviewers check that every feature listed in the Supported Features section of your store page actually works in your build.
   - id: steam_wallet_for_in_game_purchases
     title: Steam wallet for in game purchases
     description: In-game transactions must use Steam Wallet; no links to stores that do not offer Steam Wallet.
@@ -310,7 +310,7 @@ rules:
     execution_mode: MANUAL
     where: Game code (ISteamMicroTxn / Steam Inventory)
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: Your product must use Steam Wallet for any in-game transactions.
+    quote: Customers expect to be able to use their Steam Wallet to complete in-app purchases.
   - id: build_matches_content_survey
     title: Build matches content survey
     description: Valve compares Content Survey answers with build and store page content.
@@ -328,8 +328,9 @@ rules:
     execution_mode: MANUAL
     where: App landing page > Mark as ready for review (Game Build)
     rule: Review typically 3-5 business days; plan >= 7 business days before release.
-    source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: typically takes 3-5 business days to complete, but we ask that you plan for at least 7 business days
+    source_doc: https://partner.steamgames.com/doc/store/releasing
+    quote: Our review of your store presence typically takes 3-5 business days to complete
+    notes: 'Steamworks blog, 2026-11-03: "we''re running a little behind right now and taking up to 12 business days." Submit the build early.'
   - id: test_via_steam_before_release
     title: Test via Steam before release
     description: Test the Steam-delivered build yourself (Dev Comp package, team accounts, keys, Playtest) before release.
@@ -383,8 +384,8 @@ rules:
     source_doc: https://partner.steamgames.com/doc/steamhardware/compat
     quote: The results of a compatibility review will not affect whether your game is available to customers on Deck or Machine
   - id: autocloud_override_root_all_os
-    title: Auto-Cloud roots with overrides are set for all OSes
-    description: Steamworks only applies root overrides to a root whose OS is [All OSes].
+    title: Auto-Cloud roots with overrides are set to Cross-Platform
+    description: Steamworks only applies root overrides to a root whose OS is [Cross-Platform].
     severity: required
     check:
       kind: crosscheck
@@ -397,3 +398,56 @@ rules:
     where: Steam Cloud > Auto-Cloud configuration
     origin: valve
     source_doc: https://partner.steamgames.com/doc/features/cloud
+  - id: real_money_test_purchase
+    title: Real-money test purchase made
+    description: Games with in-app purchases make a test transaction with the real-money API (not sandbox) and switch every sandbox call to the real-money version before submitting.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Game code (ISteamMicroTxn)
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: you need to make a test transaction with the real-money API (not sandbox)
+  - id: no_iap_in_demo_or_playtest
+    title: No in-app purchases in demos and playtests
+    description: Demos and playtests must be free; charging for a work-in-progress version means Early Access.
+    severity: required
+    check:
+      kind: info
+    applies_to:
+      - demo
+      - playtest
+    execution_mode: MANUAL
+    where: Demo / Playtest build
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: Customers expect that all playtests and demos be free on Steam.
+  - id: no_in_game_review_prompts
+    title: No in-game review prompts
+    description: The game must not ask players to leave a Steam review.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Game code / UI
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: we ask that you do not include review prompts in game.
+  - id: no_obtrusive_ads
+    title: No obtrusive ads
+    description: No advertisements in the game or on the store page.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Game build and store page
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: Please don't include advertisements in your game or on your store page.
+  - id: assets_outside_executable
+    title: Large games keep assets outside the executable
+    description: A game of about 2 GB or more must not pack everything into its executable; encrypting assets is discouraged because it bloats updates.
+    severity: recommended
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Build layout
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: If your app is reasonability large, around 2 GB or more, do not build it such that is all contained in your executable.

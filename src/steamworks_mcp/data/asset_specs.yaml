@@ -180,9 +180,8 @@ assets:
     formats:
       - jpg
     required: false
-    notes: Valve documents no size; 256x256 JPG was accepted by Steamworks on 2026-10-03 (tests/fixtures/steamworks/achievements/write.har).
-    unverified: true
-    source_doc: https://partner.steamgames.com/doc/features/achievements
+    notes: Valve recommends 256x256 PNG (square, 64x64 minimum) and also accepts JPG; JPG is what we upload. Steamworks can generate the Unachieved icon.
+    source_doc: https://partner.steamgames.com/doc/features/achievements/ach_guide
 media:
   - id: screenshots
     params:

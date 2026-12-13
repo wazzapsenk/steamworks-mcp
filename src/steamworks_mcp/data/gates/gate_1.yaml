@@ -126,7 +126,7 @@ rules:
     where: Edit Store Page > Description
     rule: Embedded images < 5MB.
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: The description will need to be detailed and coherent.
+    quote: Your "About This Game" section needs enough gameplay detail for us to compare it with the build.
     steamworks_checklist: Your Store Presence / Descriptions
   - id: description_no_external_links
     title: Description no external links
@@ -171,7 +171,7 @@ rules:
     fallback_mode: ARTIFACT
     where: Edit Store Page (all tabs)
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: Your store page should only contain features and content that will be available at launch
+    quote: If something in your store page descriptions, screenshots, or trailer is planned for a later release or update, make sure it's clearly labeled as such.
   - id: header_capsule
     title: Header capsule
     description: Header Capsule image.
@@ -231,7 +231,7 @@ rules:
     check: *id001
     execution_mode: MANUAL
     where: Edit Store Page > Graphical Assets
-    rule: No review scores, awards, discount/CTA copy, other products; Artwork Overrides with text max one month and localized into all supported languages.
+    rule: No review scores, awards, discount/CTA copy, other products; Artwork Overrides with text max 14 days and localized into all supported languages.
     source_doc: https://partner.steamgames.com/doc/store/assets/rules
     quote: Content on base graphical asset capsules on Steam is limited to game artwork, the game name, and any official subtitle.
   - id: screenshots
@@ -418,7 +418,7 @@ rules:
     where: App landing page > Mark as ready for review
     rule: Store page + build both submitted; longer than 3-5 business days.
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: both the Store Page and Product Build must be completed and submitted for review before the Store Page will be reviewed
+    quote: both the store page and product build must be completed and submitted for review
   - id: steam_tags
     title: Steam tags
     description: Apply tags with the Tag Wizard.
@@ -526,7 +526,7 @@ rules:
     where: Edit Store Page > Early Access tab
     rule: All Early Access questions answered.
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: For titles that are releasing in Early Access, you will need to answer all the questions in the Early Access section.
+    quote: For store pages set to release in Early Access, you will need to answer all the questions in the Early Access section.
   - id: mark_store_ready_for_review
     title: Mark store ready for review
     description: Click "Mark As Ready For Review" for the store presence; Valve reviews and sets "Ready for release".
@@ -536,7 +536,7 @@ rules:
     where: App landing page > top section > Mark As Ready For Review
     rule: Review typically 3-5 business days; submit >= 7 business days before the page should go live.
     source_doc: https://partner.steamgames.com/doc/store/review_process
-    quote: you'll want to submit your page for review at least 7 business days before you want it live
+    quote: we recommend submitting your store page at least 7 business days before you want it live
     notes: Release Process says "at least 7 days"; Review Process and Coming Soon say "7 business days"; Onboarding says review "takes between 1-5 days". Use 7 business days.
   - id: post_as_coming_soon
     title: Post as coming soon
@@ -669,3 +669,53 @@ rules:
     source_doc: https://partner.steamgames.com/apps/landing
     quote: If your app has any accessibility features, please complete the Accessibility Features Wizard in the Edit Store, Basic Info tab.
     steamworks_checklist: Your Store Presence / Accessibility features
+  - id: english_game_name
+    title: English game name entered
+    description: Steam falls back to English, so the English name field must not be blank; a game without an English name enters its own name there.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Edit Store Page > Basic Info > Name
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: Your game name will need English entered.
+  - id: eula_in_eula_section
+    title: EULA in its own section
+    description: A EULA or terms of service the game shows goes in the EULA section, not as a link or full text in Legal Lines.
+    severity: recommended
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: App Admin > Installation > EULA
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: If players have to accept a EULA or terms of service in game, make sure it's added to the EULA section (Installation > EULA)
+  - id: third_party_drm_anticheat_disclosed
+    title: Third-party DRM and anti-cheat disclosed
+    description: A third-party DRM service or anti-cheat must be named in its section of the Basic Info tab.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Edit Store Page > Basic Info > DRM / Anti-Cheat
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: If your game uses a third-party DRM service or anti-cheat, it is required that you include that information
+  - id: interface_language_listed
+    title: At least one interface language
+    description: The store page needs at least one supported interface language before submission.
+    severity: required
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Edit Store Page > Basic Info > Languages
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: Your store page needs at least one supported interface language before submission.
+  - id: captions_not_subtitles
+    title: Captions are not subtitles
+    description: 'The "Captions available" feature means captions for non-verbal audio; a game with only subtitles ticks the subtitle boxes in the languages section.'
+    severity: recommended
+    check:
+      kind: info
+    execution_mode: MANUAL
+    where: Edit Store Page > Basic Info > Features / Languages
+    source_doc: https://partner.steamgames.com/doc/store/review_process
+    quote: 'If your game only has subtitles, use the subtitle checkboxes in the languages section instead.'

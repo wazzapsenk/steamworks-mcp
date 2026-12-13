@@ -134,6 +134,7 @@ class SteamEvent(Model):
     id: str = Field(pattern=r"^[a-z0-9_]+$")
     name: str
     kind: Literal["next_fest", "sale", "fest"]
+    cancelled: bool = False
     starts: When | None = None
     ends: When | None = None
     registration_deadline: When | None = None
