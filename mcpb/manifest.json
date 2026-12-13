@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "steamworks-mcp",
   "display_name": "Steamworks Release Assistant",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Put a game on Steam: store page, achievements, Valve-rule checks, market data, Steamworks.",
   "long_description": "Reads your game project, asks you what it cannot find, writes your store page with you, checks everything against Valve's rules, and fills in Steamworks only after you say yes. It never publishes anything: you press Publish. Not affiliated with or endorsed by Valve.",
   "author": {
