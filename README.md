@@ -1,6 +1,9 @@
 # steamworks-mcp
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/wazzapsenk/steamworks-mcp)
+[![PyPI](https://img.shields.io/pypi/v/steamworks-mcp)](https://pypi.org/project/steamworks-mcp/)
+[![Downloads](https://img.shields.io/pepy/dt/steamworks-mcp)](https://pepy.tech/projects/steamworks-mcp)
+[![Monthly downloads](https://img.shields.io/pypi/dm/steamworks-mcp)](https://pypistats.org/packages/steamworks-mcp)
 
 **Put your game on Steam with your AI assistant.** It reads your game project, asks you what it cannot find, writes
 your store page with you, checks everything against Valve's rules, and fills in Steamworks only after you say yes.
