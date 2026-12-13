@@ -183,6 +183,21 @@ def test_plugin_manifests_agree() -> None:
     assert (ROOT / cursor["skills"]).is_dir() and any((ROOT / cursor["rules"]).glob("*.mdc"))
 
 
+def test_desktop_extension_installs_this_release() -> None:
+    """The Claude Desktop extension (mcpb/) carries this version and pins the same package version from PyPI."""
+    import tomllib
+
+    manifest = json.loads((ROOT / "mcpb" / "manifest.json").read_text(encoding="utf-8"))
+    project = tomllib.loads((ROOT / "mcpb" / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    version = re.sub(r"\.dev\d+$", "", __version__)
+    assert manifest["version"] == project["version"] == version
+    assert project["dependencies"] == [f"steamworks-mcp=={version}"]
+    assert manifest["server"]["type"] == "uv" and (ROOT / "mcpb" / manifest["server"]["entry_point"]).is_file()
+    env = manifest["server"]["mcp_config"]["env"]
+    assert set(env) <= {"STEAMWORKS_MCP_ROOT", "STEAMWORKS_PUBLISHER_KEY"}
+    assert all(v.removeprefix("${user_config.").removesuffix("}") in manifest["user_config"] for v in env.values())
+
+
 def test_mcp_registry_entry_matches_the_package() -> None:
     """server.json (the MCP Registry entry) names this package and version, and the README proves ownership."""
     import tomllib

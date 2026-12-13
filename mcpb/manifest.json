@@ -1,0 +1,71 @@
+{
+  "manifest_version": "0.4",
+  "name": "steamworks-mcp",
+  "display_name": "Steamworks Release Assistant",
+  "version": "0.5.2",
+  "description": "Put a game on Steam: store page, achievements, Valve-rule checks, market data, Steamworks.",
+  "long_description": "Reads your game project, asks you what it cannot find, writes your store page with you, checks everything against Valve's rules, and fills in Steamworks only after you say yes. It never publishes anything: you press Publish. Not affiliated with or endorsed by Valve.",
+  "author": {
+    "name": "Burak Kaan Sahin"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wazzapsenk/steamworks-mcp"
+  },
+  "homepage": "https://burakkaan.dev/steamworks-mcp",
+  "documentation": "https://github.com/wazzapsenk/steamworks-mcp#readme",
+  "support": "https://github.com/wazzapsenk/steamworks-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "steam",
+    "steamworks",
+    "gamedev",
+    "release",
+    "store-page",
+    "achievements",
+    "localization"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--directory",
+        "${__dirname}",
+        "src/server.py"
+      ],
+      "env": {
+        "STEAMWORKS_MCP_ROOT": "${user_config.games_folder}",
+        "STEAMWORKS_PUBLISHER_KEY": "${user_config.publisher_key}"
+      }
+    }
+  },
+  "user_config": {
+    "games_folder": {
+      "type": "directory",
+      "title": "Games folder",
+      "description": "The folder that holds your game projects.",
+      "required": true
+    },
+    "publisher_key": {
+      "type": "string",
+      "title": "Steamworks publisher Web API key (optional)",
+      "description": "Only for builds, beta branches and leaderboards. Leave empty if you don't have one.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  }
+}

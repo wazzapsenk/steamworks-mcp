@@ -1,5 +1,5 @@
 # Pushing a tag like v0.3.0 tests the code on every supported Python, publishes the package to PyPI and the entry to
-# the MCP Registry.
+# the MCP Registry, then attaches the Claude Desktop extension (steamworks-mcp.mcpb) to a GitHub release.
 # No tokens: PyPI trusts this workflow (trusted publishing, set up once on pypi.org) and the MCP Registry trusts
 # GitHub's OIDC token for the io.github.wazzapsenk namespace.
 name: Release
@@ -59,3 +59,31 @@ jobs:
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
+
+  # The Claude Desktop extension: a one-click install that pins the package just published to PyPI.
+  desktop-extension:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Pack
+        run: |
+          npx -y @anthropic-ai/mcpb@2.1.2 validate mcpb/manifest.json
+          npx -y @anthropic-ai/mcpb@2.1.2 pack mcpb steamworks-mcp.mcpb
+
+      - name: Attach to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" steamworks-mcp.mcpb --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" steamworks-mcp.mcpb --verify-tag --generate-notes
+          fi

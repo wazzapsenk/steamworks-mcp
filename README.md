@@ -69,7 +69,11 @@ can talk to it.
 
 ### Claude Desktop
 
-In a terminal:
+**One click:** download [`steamworks-mcp.mcpb`](https://github.com/wazzapsenk/steamworks-mcp/releases/latest/download/steamworks-mcp.mcpb)
+and open it (or drag it into Claude Desktop's **Settings > Extensions**). Claude Desktop asks for your games folder
+and installs the rest.
+
+**Or in a terminal:**
 
 ```bash
 uvx steamworks-mcp setup

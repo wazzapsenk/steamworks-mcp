@@ -28,6 +28,7 @@ AUTHOR_METADATA = {
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".cursor-plugin/plugin.json",
+    "mcpb/manifest.json",
 }
 
 FIXTURE_PATTERNS: dict[str, re.Pattern[str]] = {
